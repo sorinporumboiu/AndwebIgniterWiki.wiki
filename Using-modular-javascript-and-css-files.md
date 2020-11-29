@@ -6,7 +6,9 @@ Every Codeigniter module with a particular set of styling or Javascript function
 No more:
 
 `<?php if ($page=="contact"){ ?>`
+
 `<script type="text/javascript" src="/assets/sample/js/contact.js"></script>`
+
 `<?php } ?>`
 
 Instead, a more flexible way. Just add this in the Contact controller:
@@ -16,10 +18,46 @@ A theme that has the widgets that load these assets in the header called from th
 
 ## Available tools
 `template_helper.php `
+### Loading the helper
 This helper is available in application/helpers/ and can be loaded in one of the two general methods for every helper in Codeigniter:
 1. **Preferably:** Edit application/config/autoload.php
 Append or enter the helper name in the 'helper' list: 
-$autoload['helper'] = array('url', 'template');
+
+`$autoload['helper'] = array('url', 'template');`
 2. Load manually the helper:
+
 `<?php $this->load->helper('template'); ?>`
 
+### Requirements for the theme
+The theme should have the following widget before the closing `</header>` tag:
+
+`<?php put_headers(); ?>`
+
+This is responsible for adding css files and javascript files called to be loaded in the header area.
+
+Alternatively, for eventual more control, the actual code that is called by the `put_headers` function can be used:
+
+`<?php`
+
+`$css_arr = $ci->config->item('header_css');`
+
+`if(isset($css_arr) && count($css_arr)>0){`
+
+  `foreach($css_arr as $css){ ?>`
+
+   `<link href="<php echo base_url();?><php echo $css.'?t='.time();?>" rel="stylesheet" />`
+
+ `<?php`
+
+  `} `
+
+`}`
+
+`?>`
+
+
+
+The theme should have the following widget before the closing `</body>` tag:
+`<?php put_footer(); ?>`
+
+This is responsible for adding javascript files called to be loaded in the footer area.
