@@ -24,12 +24,13 @@ This helper is available in application/helpers/ and can be loaded in one of the
 Append or enter the helper name in the 'helper' list: 
 
 `$autoload['helper'] = array('url', 'template');`
+
 2. Load manually the helper:
 
 `<?php $this->load->helper('template'); ?>`
 
 ### Requirements for the theme
-The theme should have the following widget before the closing `</header>` tag:
+1. The theme should have the following widget before the closing `</header>` tag:
 
 `<?php put_headers(); ?>`
 
@@ -57,7 +58,38 @@ Alternatively, for eventual more control, the actual code that is called by the 
 
 
 
-The theme should have the following widget before the closing `</body>` tag:
+2. The theme should have the following widget before the closing `</body>` tag:
+
 `<?php put_footer(); ?>`
 
 This is responsible for adding javascript files called to be loaded in the footer area.
+
+### Functions for loading css and javascript files
+
+`add_js($file='')`
+
+With this function the javascript file can be added in the queue of custom javascript files to be loaded in the header.
+Multiple javascript files can be used in the same controller.
+
+Example:
+
+`add_js('/assets/theme/js/my_javascript.js');`
+
+`add_footer_js($file='')`
+
+With this function the javascript file can be added in the queue of custom javascript files to be loaded in the footer.
+Javascript is preferably to be loaded in the footer of the page for page loading considerations.
+
+Example:
+
+`add_footer_js('/assets/theme/js/my_javascript.js');`
+
+`add_css($file='')`
+
+With this function the css file can be added in the queue of custom javascript files to be loaded in the header.
+CSS files should be loaded in the header of the page.
+The very required css to make the website at least readable is recommended to be added with inline style declaration in the header at the moment of this article.
+
+Example:
+
+`add_css('/assets/theme/css/my_style.css');`
