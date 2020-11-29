@@ -1,0 +1,13 @@
+Particular Javascript and CSS files should be included only the pages where needed instead of having all the declarations in a global css or javascript file.
+
+Every Codeigniter module with a particular set of styling or Javascript functionality can use a set of functions to let the current theme know to load the extra files and the theme should have the widgets in charge with loading of these dependencies.
+
+No more:
+<?php if ($page=="contact"){ ?>
+<script type="text/javascript" src="/assets/sample/js/contact.js"></script>
+<?php } ?>
+
+Instead, a more flexible way. Just add this in the Contact controller:
+add_js('/assets/_sample/js/contact.js');
+
+A theme that has the widgets that load these assets in the header called from the controller will avoid messy headers with lots of "if-s" and "else-s" with hardcoded decisions made by either a variable called "page" or some flag "is_page" or "menu_inverted" or whatever diferentiator of the theme would rarely make sense in case of a redesign.
