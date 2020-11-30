@@ -101,4 +101,9 @@ This is a method from the parent controller that puts the submited search form i
 
 `<form id="search_form" action="<?php echo base_url();?>/admin/helloworld/post_search/" method="post"> `
 
+Now, let's move to defining the actual listing view that is loaded by "list_hellos" and the list container.
+The listing view is usually named "helloworld_list.php" and placed in the same "application/modules/admin/views" as the index view.
+The responsibilities of this view is to generate a table with the found elements that match the search criteria and the pagination in the footer.
+It is a good practice to include a "No results" fallback in case no return.
+
 Download the full Hello World CMS module from [Download module](http://appsweb.ro/github_wiki/hello_world_cms.zip) 
