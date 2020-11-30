@@ -14,6 +14,9 @@ The model should be located in
 `/application/models/`
 
 
+## Display the items
+### The controller
+
 Let us start by creating the controller Helloworld.php file and place it in application/modules/admin/controllers/
 
 The class definition must respect Codeigniter 3 HMVC naming rules.
@@ -61,7 +64,24 @@ And now we let go the list view to display the elements:
 
 `$this->load->view('helloworld_list', $data);   `
 
+### Language file
+The language file must be placed in application/language/*language-name*/helloworld_lang.php
+The language file is as any other Codeigniter 3 language file: a list of items in the $lang array of language definitions.
+A prefix 'helloworld_' is more than welcome for consistency and to avoid naming conflicts with general language definitions (such as "name", "ordering", "status" - these should be used from the general language package).
+Example:
 
+`$lang['helloworld_menu_add']	= 'Adaugă un hello';`
 
+### Model
+Now let's create the model.
+The model file name should be named `"Helloworld_model.php"` and placed in `"/application/models/"`.
+The model class should have the same name and must extend `"S_Admin_Model"` class to inherit the common functionalities of the entire modules.
+
+`class Helloworld_model extends S_Admin_Model` 
+
+![Hello World Model get_query](http://appsweb.ro/github_wiki/hello_world_model_get_query.png)
+The get_list($limit=null, $start=null) method from the S_Admin_Model will call get_query($limit=null, $start=null) from the child model.
+The get_query method purpose is to build the query for listing items.
+It will be called by get_list and count_all also.
 
 Download the full Hello World CMS module from [Download module](http://appsweb.ro/github_wiki/hello_world_cms.zip) 
