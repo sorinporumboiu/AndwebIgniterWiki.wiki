@@ -43,6 +43,24 @@ The index method needs the language file to be loaded, sets up the breadcrumbs l
 Passes the data array that may or not contain anything in the search variable and there it goes. It loads the helloworld view.
 
 ![Hello World List Hellos Method](http://appsweb.ro/github_wiki/hello_world_list_hellos.png)
+That would be the list of hello-s method.
+This will be integrated by an AJAX call and will display the table of elements that match the search and page criteria.
+The method name should be prefixed by "list_" and followed by the name of the entity managed by the module.
+In this case "hellos" and there we have it: "list_*hello*".
+The method might expect the page number parameter so a ($page=0) declaration is required.
+
+We need here the pagination library, the module language file for the view.
+The pagination needs the base url of the listing page ('/admin/helloworld/list_hellos/') and the total count of all the elements that meet the search criteria.
+We pass the list and the pagination object to the view:
+
+`$data['list'] = $this->helloworld_model->get_list(20, $page);`
+
+`$data["pagination"] = $this->pagination->create_links();`
+
+And now we let go the list view to display the elements:
+
+`$this->load->view('helloworld_list', $data);   `
+
 
 
 
