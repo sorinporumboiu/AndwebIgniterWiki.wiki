@@ -80,8 +80,25 @@ The model class should have the same name and must extend `"S_Admin_Model"` clas
 `class Helloworld_model extends S_Admin_Model` 
 
 ![Hello World Model get_query](http://appsweb.ro/github_wiki/hello_world_model_get_query.png)
+
 The get_list($limit=null, $start=null) method from the S_Admin_Model will call get_query($limit=null, $start=null) from the child model.
 The get_query method purpose is to build the query for listing items.
 It will be called by get_list and count_all also.
+
+### Views
+First view is the index view called "helloworld".
+We need a file named "helloworld.php" placed in "application/modules/admin/views/".
+This view required the general skeleton of the cms layout and personalizes the header area, a search box and includes the search container:
+
+`<div class="well" id="list_results_box" data-target='<?php echo base_url();?>/admin/helloworld/list_hellos'></div>`
+
+A predefined javascript behavior for the container with the "list_results_box" will load the html of the list from the location from "data-target" attribute.
+
+A predefined bevavior for the search is also available.
+The form with the id "search_form" has a on submit event attached. It will perform a POST to the form action and reload the list from the container with "list_results_box" id.
+Notice the standard search form action "post_search".
+This is a method from the parent controller that puts the submited search form in the session under a key named "search_*controller_name*"
+
+`<form id="search_form" action="<?php echo base_url();?>/admin/helloworld/post_search/" method="post"> `
 
 Download the full Hello World CMS module from [Download module](http://appsweb.ro/github_wiki/hello_world_cms.zip) 
