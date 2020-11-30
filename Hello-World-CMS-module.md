@@ -106,4 +106,18 @@ The listing view is usually named "helloworld_list.php" and placed in the same "
 The responsibilities of this view is to generate a table with the found elements that match the search criteria and the pagination in the footer.
 It is a good practice to include a "No results" fallback in case no return.
 
+## Add/edit the items
+We have the functionality to search and display items.
+Now let's allow operators to add and edit items.
+
+### The controller
+Going back to the controller file, we should have a method that displays a view with an empty form or a form prefilled with the data of an element in case some id was specified in GET.
+
+![Hello World Form](http://appsweb.ro/github_wiki/hello_world_form.png)
+
+This method loads the language file and the model.
+Detects if an id was passed in GET.
+If an id is present, the element of this id is loaded with the use of the model and passed to the view.
+And, we load the view.
+
 Download the full Hello World CMS module from [Download module](http://appsweb.ro/github_wiki/hello_world_cms.zip) 
