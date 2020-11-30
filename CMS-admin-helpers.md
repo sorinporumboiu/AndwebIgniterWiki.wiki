@@ -6,6 +6,7 @@ The main roles for these functions are less redundant code in every module and f
 Bootstrap panels are a common method to group elements
 https://www.w3schools.com/bootstrap/bootstrap_panels.asp
 
+![Simple Bootstrap Panel](http://appsweb.ro/github_wiki/simple_panel.png)
 
 The following functions map all the HTML going on to start and finish a Bootstrap panel element.
 
@@ -14,8 +15,49 @@ The following functions map all the HTML going on to start and finish a Bootstra
 `function admin_end_panel()`
 
 Example:
+
 `<?php admin_start_panel("Integrare Curieri", "panel panel-default");?>`
 
 `<?php echo Modules::run("admin/carriers/order_carriers_plugins", array("id"=>$id));?>`
 
 `<?php admin_end_panel(); ?>`
+
+
+### The header area
+
+The header area of a CMS module has some always needed elements: the module title from the header, a list of buttons (simple links, modals or help buttons), breadcrumbs.
+
+![The header area](http://appsweb.ro/github_wiki/admin_header.png)
+
+`header_title($text, $icon)`
+
+The header title markup can be quickly and clean called just as following.
+Text is the actual text from the header.
+Icon must be a icon class name from the included Font Awesome library.
+
+`<?php `
+`echo header_title($this->lang->line('products_headline'), "icon_bag_alt");`
+`?>`
+
+
+`header_menu($text, $icon, $link)`
+
+The menus from the header can be quickly added using header_menu function.
+The variables text and icon have the same description as for header_title function.
+Link would be the actual link of the menu item.
+
+`header_menu_modal($text, $icon, $link, $modal_size="#myModal")`
+
+In case the menu is needed to open a page in a modal, the menu item should have some modal attributes to attach a modal to it.
+The variables text, icon and link have the same description as for header_menu function.
+The modal_size variable is one of "#myModal" (default) or "#myLargeModal" - in case a larger modal is needed.
+
+`header_menu_help($module_name, $module, $version)`
+
+The header yellow help button menu should open a help screen available on a URL of this form:
+"http://support.appsweb.ro/index.php/wiki/article/".$module."/".$version."?embed=true"
+This button will open in an iframe the content for the specified module and version from this help screen website.
+
+`link_modal($url, $link_text, $modal_title, $modal_type="myModal")`
+
+Links that should open modals instead of new pages can be short-coded with the use of link_modal, where the url is self implied parameter and link_text is the actual hyper text (could be a html instead of plain text), modal_title is the title the modal will have and modal_type is the size of the modal (myModal - default and myLargeModal for a larger modal).
