@@ -27,15 +27,6 @@ Fill in the version of the package in the public variable mod_version.
 
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
-
-/**
- * Controller
- * 
- * @package Hello World manager
- * @subpackage Admin
- * @version 1.0
- * @author andweb
- **/
 require_once FCPATH."/application/libraries/fframework/admin/admin_controller.php";
 
 class Helloworld extends S_Admin_Controller {
