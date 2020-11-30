@@ -61,3 +61,41 @@ This button will open in an iframe the content for the specified module and vers
 `link_modal($url, $link_text, $modal_title, $modal_type="myModal")`
 
 Links that should open modals instead of new pages can be short-coded with the use of link_modal, where the url is self implied parameter and link_text is the actual hyper text (could be a html instead of plain text), modal_title is the title the modal will have and modal_type is the size of the modal (myModal - default and myLargeModal for a larger modal).
+
+
+### Breadcrumbs
+
+Breadcrumbs can be added from the controller in the global $this->breadcrumbs array as this:
+$this->breadcrumbs = array(
+
+`0 => array("name"=>"Home", "url"=>"/admin/", "icon_class"=>"icon_desktop"),`
+
+`1 => array("name"=>$this->lang->line('breadcrumbs_catalog'), "url"=>"/admin/catalog", "icon_class"=>"icon_folder-open"),`
+
+`2 => array("name"=>$this->lang->line('breadcrumbs_products'), "url"=>"", "icon_class"=>"icon_bag"),`
+
+`);`
+
+These breadcrumbs will be loaded in the CMS view in a short and standardized way by including the breadcrumbs partial view:
+
+`<?php $this->load->view('/admin/inc/breadcrumbs');?>`
+
+### Complete header example
+
+      <div class="row">
+         <div class="col-lg-12">
+            <div class="pull-right">
+            <?php 
+              echo header_menu($this->lang->line('products_menu_add'), "icon_plus_alt2", "/admin/products/form/");
+              echo header_menu($this->lang->line('products_menu_export'), "icon_download", "/admin/products/export/");
+              echo header_menu($this->lang->line('products_menu_import'), "icon_upload", "/admin/imports/new_import");
+              echo header_menu_help("Products", "products", $version);
+            ?>
+            </div>
+            <?php $this->load->view('/admin/inc/breadcrumbs');?>
+            <?php 
+            echo header_title($this->lang->line('products_headline'), "icon_bag_alt");
+            ?>
+        </div>
+      </div>
+
