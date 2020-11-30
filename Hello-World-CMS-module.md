@@ -39,7 +39,11 @@ It will display the header of the module, a search module and the list of items.
 Adding new elements or editing existing ones will use a modal dialog since there is little information to edit and no need to open and load an entire page with header, menus, footer, etc all over again.
 
 ![Hello World Index Method](http://appsweb.ro/github_wiki/hello_world_index_method.png)
-The index method needs the language file to be loaded, sets up the breadcrumbs list, performs a search array fill from the session (if any searched data is found)
+The index method needs the language file to be loaded, sets up the breadcrumbs list, performs a search array fill from the session (if any searched data is found).
+Passes the data array that may or not contain anything in the search variable and there it goes. It loads the helloworld view.
+
+![Hello World List Hellos Method](http://appsweb.ro/github_wiki/hello_world_list_hellos.png)
+
 
 
 Download the full Hello World CMS module from [Download module](http://appsweb.ro/github_wiki/hello_world_cms.zip) 
