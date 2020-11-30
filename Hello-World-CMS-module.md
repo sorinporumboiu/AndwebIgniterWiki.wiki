@@ -25,13 +25,14 @@ require_once FCPATH."/application/libraries/fframework/admin/admin_controller.ph
 Fill in the version of the package in the public variable mod_version.
     public $mod_version = "1.0";
 
-<?php
-defined('BASEPATH') OR exit('No direct script access allowed');
-require_once FCPATH."/application/libraries/fframework/admin/admin_controller.php";
 
-class Helloworld extends S_Admin_Controller {
+`defined('BASEPATH') OR exit('No direct script access allowed');`
 
-    public $mod_version = "1.0";
+`require_once FCPATH."/application/libraries/fframework/admin/admin_controller.php";`
+
+`class Helloworld extends S_Admin_Controller {`
+
+`public $mod_version = "1.0";`
 
 
 
