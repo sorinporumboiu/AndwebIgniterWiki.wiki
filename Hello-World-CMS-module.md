@@ -34,6 +34,12 @@ Fill in the version of the package in the public variable mod_version.
 
 `public $mod_version = "1.0";`
 
+The default page of the module will be loaded by the "index" named method of the class. 
+It will display the header of the module, a search module and the list of items.
+Adding new elements or editing existing ones will use a modal dialog since there is little information to edit and no need to open and load an entire page with header, menus, footer, etc all over again.
+
+![Hello World Index Method](http://appsweb.ro/github_wiki/hello_world_index_method.png)
+The index method needs the language file to be loaded, sets up the breadcrumbs list, performs a search array fill from the session (if any searched data is found)
 
 
 Download the full Hello World CMS module from [Download module](http://appsweb.ro/github_wiki/hello_world_cms.zip) 
