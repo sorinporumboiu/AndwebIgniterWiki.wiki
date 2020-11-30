@@ -99,3 +99,8 @@ These breadcrumbs will be loaded in the CMS view in a short and standardized way
         </div>
       </div>
 
+Soon:
+- AJAX delete with confirmation button
+- AJAX delete file
+- AJAX change item status
+
