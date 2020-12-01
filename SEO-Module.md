@@ -1,10 +1,10 @@
 This module provides an option to edit meta-tags and og-tags for any item that would need this feature by just inserting a widget in the CMS edit item form page.
 
-![http://appsweb.ro/github_wiki/seo_module_header.png](SEO Module Header data)
+![SEO Module Header data](http://appsweb.ro/github_wiki/seo_module_header.png)
 
-![http://appsweb.ro/github_wiki/seo_module_facebook_tags.png](SEO Module Facebook OG tags)
+![SEO Module Facebook OG tags](http://appsweb.ro/github_wiki/seo_module_facebook_tags.png)
 
-![http://appsweb.ro/github_wiki/seo_module_preview.png](SEO Module Preview)
+![SEO Module Preview](http://appsweb.ro/github_wiki/seo_module_preview.png)
 
 This module can be added in the edit item form by adding this widget:
 
