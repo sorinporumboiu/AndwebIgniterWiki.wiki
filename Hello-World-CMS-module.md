@@ -118,6 +118,32 @@ Going back to the controller file, we should have a method that displays a view 
 This method loads the language file and the model.
 Detects if an id was passed in GET.
 If an id is present, the element of this id is loaded with the use of the model and passed to the view.
+The $id variable works like a flag - if no id was passed we have a new record to be added.
+Otherwise, there is an update for the passed $id.
 And, we load the view.
+
+![Hello World Save](http://appsweb.ro/github_wiki/hello_world_save.png)
+
+This method receives the input from POST and requires the model to save the data.
+The $data array should describe all the information that will be posted.
+The $id variable works like a flag - if no id was passed we have a new record to be added.
+Otherwise, there is an update for the passed $id.
+
+### Other actions
+
+1. Delete row:
+
+`$this->helloworld_model->delete_row("hooks", "id", $id);`
+
+delete_row method is a general method to allow delete of table name of certain id.
+
+2. Change status
+
+`$this->helloworld_model->toggle($id);`
+
+This method from the model should toggle to column named "status" from 1 to 0 and the other way around.
+
+Other functionalities can be added by integrating modules such as SEO module or Media Gallery module for SEO and photo gallery.
+
 
 Download the full Hello World CMS module from [Download module](http://appsweb.ro/github_wiki/hello_world_cms.zip) 
