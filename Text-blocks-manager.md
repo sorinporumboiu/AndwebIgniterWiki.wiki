@@ -96,7 +96,7 @@ Example:
 
 Let's say we want to override this default "Add to cart" value into "Add to my order":
 
-$lang['fe_catalog_add_to_cart'] = "Add to cart";
+`$lang['fe_catalog_add_to_cart'] = "Add to cart";`
 
 For this, a text block with the id "fe_catalog_add_to_cart" can be defined with "Add to my order" in the content field.
 
