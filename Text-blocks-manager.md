@@ -33,12 +33,71 @@ Embed code - the PHP code widget that will load and display the block content.
 
 ### Widgets
 Text blocks can have multiple types of widgets besides the plain content.
-Examples:
+
+#### Child Text block widget
 Another text block can be contained in a text block.
 A phone number block can be defined as plain text for its value.
 But can be included in multiple text blocks in wherever places it needs to be located.
 If properly designed, the user may need to change the phone number only once no matter how many places it will be displayed in the website.
 
 Syntax:
-{text_block}footer_bottom_links_col1{text_block_end}
+
+`{text_block}text_block_id{text_block_end}`
+
+Where "text_block_id" is the id of the included text block.
+
+#### Menu widget
+A menu can be included in a text block as a part.
+Use case example: the footer area may have a left column with some text and a submenu in the right. Maybe the same submenu of a different menu.
+It can be embedded in a text block as a widget instead of writing the menu's links over again.
+
+Syntax:
+
+`{menu}menu_id{menu_end}`
+
+Where "menu_id" is the id of the included menu.
+Soon: a layout parameter for the menu.
+
+#### Considered to be implemented widgets
+Some other widget ideas were added in the idea pool:
+**1. A module**
+Ex:
+`{module}products/latest_product/{/module}`
+This should return the latest added product in the layout of the theme.
+Or,
+`{module}currency/bnr_rates/{/module}`
+This should display the latest BNR rates.
+**2. Form**
+This, however, depends the form builder module that is not finished.
+
+### Integration in code
+The text blocks can be integrated in the theme or directly in code by using the generated embed code.
+This embed code is a PHP function call and, as every PHP line of code, must be in a section between "<?php" and "?>".
+
+The general syntax is: 
+
+`echo text_block(text_block_id);`
+
+when used in a display context ( in the theme files).
+
+Or just 
+`text_block(text_block_id)`
+
+when used in other context.
+Ex: 
+`$message = "Warning. Pls call ".text_block('phone_number');`
+
+
+### Overriding Codeigniter language lines
+Standard language management in Codeigniter is managed by language files from the /application/language/ or /application/modules/module_name/language/ folder.
+Each module has it's separate language file.
+If an override of a language file is needed, to avoid content loss in case of an version update, it would probably a better idea to define la text block with the language line in question.
+Example: 
+
+Let's say we want to override this default "Add to cart" value into "Add to my order":
+
+$lang['fe_catalog_add_to_cart'] = "Add to cart";
+
+For this, a text block with the id "fe_catalog_add_to_cart" can be defined with "Add to my order" in the content field.
+
 
