@@ -56,9 +56,29 @@ Payment instrument ID: An internal id for transaction
 Token ID: A token useful for recurrent payments
 Token expiration date: 0000-00-00 00:00:00
 
+**8. Payment response hook**
+In case a successful payment occurs a hook can be attached to this event with the purpose of triggering other particular actions, other than just logging the payment. Ex: move the ordering in the "Payed" status, generate automatically the invoice for the ordering.
+
+The hook syntax is `helper:{helper_name}:{method}` where
+Currently, the hooks are searched through Codeigniter helpers. Future support for controllers or HMVC modules may be developed. 
+The {helper_name} is the actual name of the helper. A helper with the name "helper_name" must be a file located in `application/helpers` with the file name "helper_name.php".
+The {method} is the function that handles the custom action.
+
+Example of a hook definition:
+`helper:booking_helper:booking_requests_confirm`
+A helper `booking_helper.php` is located in `application/helpers` and this helper contains the function:
+`booking_requests_confirm($payment)` where the $payment variable is the payment id.
+
+
 ### CMS interface
 ![Payments list](http://appsweb.ro/github_wiki/payments.png)
 
 ![Payment details](http://appsweb.ro/github_wiki/payment.png)
 
 
+### Payments integration
+The payment integration consists of storing a new payment entry using the `payment_model`.
+The payment start is handled by the `Site/Payments` module and it is routed by the URL 
+`DOMAIN_NAME/site/payment/pay/{$payment_id}`
+
+![Payment integration](http://appsweb.ro/github_wiki/payment_integration.png)
