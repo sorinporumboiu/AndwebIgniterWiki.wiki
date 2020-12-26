@@ -81,6 +81,8 @@ One possibility is to include the submenu widget in the template and wrap around
 
 or, for full CMS control, the entire html can be declared as a text block that wraps the submenu and the other static text/images.
 
+The syntax of the menu widget is the following:
+
 `{menu}menu_id{menu_end}`
 
 Where "menu_id" is the id of the included menu. Soon: a layout parameter for the menu.
