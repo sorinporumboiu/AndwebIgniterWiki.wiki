@@ -7,15 +7,27 @@ Example:
 ## Menus management module
 
 All the menus from the public end of the website can be controlled from the Menu Manager module.
+
 ![Menus CMS](http://appsweb.ro/github_wiki/menu_interface.png)
 
 First level menu items should be configured as menu groups in most cases.
 For instance, let's assume that a landing page or a micro-website needs a top menu and footer menu.
-In this case, two base menu items should be defined: TOP MENU, FOOTER MENU and should not be used to be displayed on website but rather to separate each menu items.
+
+In this case, two base menu items should be defined: TOP MENU, FOOTER MENU and should not be used to be displayed on website but rather to separate each 
+ menu items.
+
 In the probably rare case, if a website contains and will contain only one menu group, the menu items can be defined as first level items.
+
 **They automatically belong to a root menu with the id 1.**
+
 TOP MENU (or whatever other name that is self explanatory about it's position) will contain as a subtree all the menus that will be actually displayed on the top menu.
+
 The same goes for the footer menu.
+
+Each first level menu has a shortcut to copy the integration widget. The same copy to clipboard is contained in the edit menu dialog.
+
+![Menus CMS Select](http://appsweb.ro/github_wiki/menu_interface_select.png)
+
 
 ## Menu integrations
 ### 1. How to integrate a simple menu
