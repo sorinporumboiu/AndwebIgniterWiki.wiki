@@ -13,16 +13,26 @@ The base controller must be required in the header of the module controller and 
 Example:
 
 `/**`
+
  `* Controller`
+
  `* `
+
  `* @package Hello World manager`
+
  `* @subpackage Admin`
+
  `* @version 1.0`
+
  `* @author andweb`
+
  `**/`
+
 `require_once FCPATH."/application/libraries/fframework/admin/admin_controller.php";`
 
+
 `class Helloworld extends S_Admin_Controller {`
+
 
 
 ### Methods list
