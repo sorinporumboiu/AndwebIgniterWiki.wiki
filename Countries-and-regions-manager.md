@@ -23,6 +23,7 @@ A country is described of the following information:
 * Capital
 * Population
 * Surface
+* list of subdivisions
 
 A country can be translated in all the available language packages of the application.
 
@@ -32,5 +33,9 @@ A "Import countries" button is visible in the header menu of the module.
 ** It will override the database of countries and regions when used. **
 
 This module will import the countries list with primary data and translations for each of the active language packages in the application database.
+
+Each country has a button for Subdivisions. If any subdivisions are found, the button will trigger the display of the country subdivisions in a dialog popup.
+
+If no subdivisions are found for a country, the click will trigger the import of these subdivisions from Geo Names database.
 
 ![Country manager](http://appsweb.ro/github_wiki/country_import.png)
