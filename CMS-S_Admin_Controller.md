@@ -1,10 +1,29 @@
-The base S_Admin_Controller **must override every controller** for the administration area except the user login controller.
+S_Admin_Controller is a general controller that **must override every controller** for the administration area except the user login controller.
 
-The S_Admin_Controller makes sure there is an authenticated user in the session.
+The S_Admin_Controller makes sure there is an authenticated user in the session among other tasks.
 
 Besides this mandatory aspect, this base controller comes with some built-in functionality for common tasks specific for a CRUD module.
 
 Controller is located in `/application/libraries/framework/admin/`
+
+Usage:
+
+The base controller must be required in the header of the module controller and the module controller class must extend S_Admin_Controller.
+
+Example:
+
+`/**`
+ `* Controller`
+ `* `
+ `* @package Hello World manager`
+ `* @subpackage Admin`
+ `* @version 1.0`
+ `* @author andweb`
+ `**/`
+`require_once FCPATH."/application/libraries/fframework/admin/admin_controller.php";`
+
+`class Helloworld extends S_Admin_Controller {`
+
 
 ### Methods list
 
