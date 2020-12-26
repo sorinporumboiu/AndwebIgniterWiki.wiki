@@ -10,4 +10,27 @@ The module contains a integration with geonames.org in case an import of all cou
 
 ## CMS Interface
 
+The default page of the Country manager module is the list of the countries defined in the database.
+
+Countries can be added one by one in case a specific list of countries is needed or to import a list of countries from the available geonames.org integration.
+
 ![Country manager](http://appsweb.ro/github_wiki/country_interface.png)
+
+A country is described of the following information:
+* Continent
+* Country name
+* ISO Code
+* Capital
+* Population
+* Surface
+
+A country can be translated in all the available language packages of the application.
+
+### Geonames.org integration
+The entire list of countries can be imported if needed.
+A "Import countries" button is visible in the header menu of the module. 
+** It will override the database of countries and regions when used. **
+
+This module will import the countries list with primary data and translations for each of the active language packages in the application database.
+
+![Country manager](http://appsweb.ro/github_wiki/country_import.png)
