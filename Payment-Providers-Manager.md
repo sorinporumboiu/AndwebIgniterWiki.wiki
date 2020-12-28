@@ -76,3 +76,26 @@ These statuses are different from payment provider to payment provider.
 Additional hooks can be configured in the payment record.
 
 More details: [Payments Module Manager](https://github.com/sorinporumboiu/AndwebIgniterWiki/wiki/Payments-Management-Module)
+
+### 4. Payment plugin drivers
+
+Payment method plugins can be added as Codeigniter drivers that are located in:
+
+`/application/libraries/PaymentMethod/drivers/`
+
+A payment method plugin driver must follow the following rules:
+
+*1. File name syntax*
+
+`PaymentMethod_*unique_name*.php`
+
+Where "unique_name" can be a name that describes the payment method name:
+Examples of names: mobilpay, euplatesc, librabank, paypal, etc.
+
+*2. Class name syntax*
+
+class CI_PaymentMethod_*unique_name* extends CI_Driver  implements PaymentMethodInterface
+
+*3. Methods*
+
+In this driver file, the customisations of the "get_form" and "confirm_act" happens.
