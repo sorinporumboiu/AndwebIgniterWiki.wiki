@@ -12,7 +12,7 @@ $this->load->model('mail_logs_model');
 
 `$mail_record["subject"]         = $message_subject;`
 
-$mail_record["mail_content"]    = $message_content;
+`$mail_record["mail_content"]    = $message_content;`
 
 `$mail_record["date_added"]      = date("Y-m-d H:i:s");`
 
