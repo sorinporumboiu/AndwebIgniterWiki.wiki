@@ -75,10 +75,21 @@ Example:
 
 `add_js('/assets/theme/js/my_javascript.js');`
 
+`add_js_code($js_code='')`
+
+With this function inline javascript code can be added in the header of the page.
+
+Example:
+
+`add_js_code('var Ew={}');`
+`add_js_code('var Ew1={}');`
+
+
 `add_footer_js($file='')`
 
 With this function the javascript file can be added in the queue of custom javascript files to be loaded in the footer.
 Javascript is preferably to be loaded in the footer of the page for page loading considerations.
+
 
 Example:
 
