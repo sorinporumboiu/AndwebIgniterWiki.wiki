@@ -58,7 +58,9 @@ The header yellow help button menu should open a help screen available on a URL 
 "http://support.appsweb.ro/index.php/wiki/article/".$module."/".$version."?embed=true"
 This button will open in an iframe the content for the specified module and version from this help screen website.
 
-`link_modal($url, $link_text, $modal_title, $modal_type="myModal")`
+### Other common elements
+
+`link_modal($url, $link_text, $modal_title, $modal_type="myModal", $btn_class="")`
 
 Links that should open modals instead of new pages can be short-coded with the use of link_modal, where the url is self implied parameter and link_text is the actual hyper text (could be a html instead of plain text), modal_title is the title the modal will have and modal_type is the size of the modal (myModal - default and myLargeModal for a larger modal).
 
