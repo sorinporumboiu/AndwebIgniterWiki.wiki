@@ -9,11 +9,19 @@ todo
 A page can have the content of one ore more different pages inside it if that is helpful for content management.
 
 Syntax:
+
 `<div class="row">`
+
 `<div class="column-1">`
+
    `<page alias="about_us_page"></page>`
+
 `</div>`
+
 `<div class="column-2">`
+
    `<page alias="history_page"></page>`
+
 `</div>`
+
 `</div>`
