@@ -25,3 +25,20 @@ Syntax:
 `</div>`
 
 `</div>`
+
+
+### Custom module
+
+One or more custom developed Codeigniter HMVC module can be inserted in the content of a page.
+
+Syntax:
+
+`<module route="site/general/story" params='{"limit":10,"offset":0}'></module>`
+
+- route is the path of the Codeigniter module as it would be used by PHP:
+
+`Modules::run($module_route, $module_params_array);`
+
+- params is the list of the parameters that could be passed.
+It must be encoded in a json and be wrapped in quotes.
+
