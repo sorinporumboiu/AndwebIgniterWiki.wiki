@@ -14,3 +14,15 @@ Where:
 id is the database id of the item
 item_table_name is the database name of the table of the item
 "alias" is the URL code of the item
+
+## Front end integration
+
+!It is recommended to use the render_seo method of the SEO library.
+
+`// SEO Loading`
+`$this->load->library('seo');`
+`$seo = $this->seo_model->load("blog", $data["post"]->id);`
+`$seo_fallback = new stdClass();`
+`$seo_fallback->og_title = $seo_fallback->meta_title = $data["post"]->title;`
+`$seo_fallback->ok_description = $seo_fallback->meta_description = $data["post"]->short_descr;`
+`$this->seo->render_seo($seo, $seo_fallback);`
