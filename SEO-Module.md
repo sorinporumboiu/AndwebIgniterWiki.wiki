@@ -29,7 +29,7 @@ item_table_name is the database name of the table of the item
 
 `$seo_fallback->og_title = $seo_fallback->meta_title = $data["post"]->title;`
 
-`$seo_fallback->ok_description = $seo_fallback->meta_description = $data["post"]->short_descr;`
+`$seo_fallback->og_description = $seo_fallback->meta_description = $data["post"]->short_descr;`
 
 `$this->seo->render_seo($seo, $seo_fallback);`
 
