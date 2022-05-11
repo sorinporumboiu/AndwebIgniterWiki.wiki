@@ -1,5 +1,7 @@
 The Page Manager module is a light Page management with a CMS component and a front end component.
 
+# Curent version: 1.3
+
 # CMS Interface
 
 todo
