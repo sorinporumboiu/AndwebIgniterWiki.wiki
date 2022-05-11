@@ -1,3 +1,5 @@
+@version:1.2
+
 Menus from the AndwebIgniter platform can be managed from the CMS module and integrated in themes as widgets.
 The entire menu structure of the website is organized as a tree and each menu submenu can be integrated independently and with dedicated layout and styling.
 
