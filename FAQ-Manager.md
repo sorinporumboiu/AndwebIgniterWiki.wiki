@@ -1,3 +1,5 @@
+@version: 1.1
+
 FAQ from the AndwebIgniter platform can be managed from the CMS module and integrated in themes as widgets.
 
 ## FAQ CMS management module
