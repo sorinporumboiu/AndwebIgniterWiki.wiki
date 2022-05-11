@@ -8,5 +8,5 @@ A set of frequently asked questions can be managed from a CMS module and integra
 ### 1. How to integrate in the pages module
 Example:
 
-<module route="site/faq/page_widget"></module>
+`<module route="site/faq/page_widget"></module>`
 
