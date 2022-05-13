@@ -1,3 +1,5 @@
+@version: 1.1
+
 The S_Admin_Model model could extend the model class of an admin module.
 
 The S_Admin_Model class extends CI_Model to inherit the usual Codeigniter model class.
@@ -23,6 +25,10 @@ This is useful for pagination construction.
 ### delete_row
 This method is a generic method to delete the database record of the $table given name that matches a search of $id_name = $id where clause.
 
+### toggle_field
+Parameters: $table_name, $id, $id_name="id", $field_name="status"
+This method is a generic method to toggle a tinyint field named $field_name from 0 to 1 or 1 to 0 of the database record of the $table given name that matches a search of $id_name = $id where clause.
+Default values for id_name is 'id' and for field_name is 'status'.
+
 Soon to be added:
 delete_file
-toggle_status
