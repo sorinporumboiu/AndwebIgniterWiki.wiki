@@ -1,3 +1,5 @@
+@version: 1.2
+
 Several CMS interface utilities are included in `/application/helpers/admin_helper.php`
 
 The main roles for these functions are less redundant code in every module and faster development for common elements such as butons, breadcrumbs, modals, help screens, etc.
@@ -100,6 +102,19 @@ These breadcrumbs will be loaded in the CMS view in a short and standardized way
             ?>
         </div>
       </div>
+
+### Modal link
+
+Shortcut link to standard button with a modal display of an ajaxed view.
+
+`link_modal($url, $link_text, $modal_title, $modal_type="myModal", $btn_class="", $modal_js_fname_callback="")`
+
+$url - the link to the ajaxed view
+$link_text - the call to action text of the button
+$modal_title - the title of the modal window
+$modal_type - one of the two dimensions of modals 'myModal' and 'myLargeModal'
+$btn_class - the css class of the button
+$modal_js_fname_callback = the javascript function that must be called back after modal display
 
 Soon:
 - AJAX delete with confirmation button
